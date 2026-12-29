@@ -17,11 +17,8 @@ import { Route as ConnexionKineRouteImport } from './routes/connexion-kine'
 import { Route as ConnexionMedecinRouteImport } from './routes/connexion-medecin'
 import { Route as ConseilsRouteImport } from './routes/conseils'
 import { Route as NouveauMotDePasseRouteImport } from './routes/nouveau-mot-de-passe'
-import { Route as OrientationRouteImport } from './routes/orientation'
-import { Route as ParcoursRouteImport } from './routes/parcours'
 import { Route as ParcoursKineRouteImport } from './routes/parcours-kine'
 import { Route as PatientRouteRouteImport } from './routes/patient/route'
-import { Route as SuiviRouteImport } from './routes/suivi'
 import { Route as AdminMedecinsRouteImport } from './routes/admin/medecins'
 import { Route as AdminStatsRouteImport } from './routes/admin/stats'
 import { Route as CabinetIndexRouteImport } from './routes/cabinet/index'
@@ -91,16 +88,6 @@ const NouveauMotDePasseRoute = NouveauMotDePasseRouteImport.update({
   path: '/nouveau-mot-de-passe',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OrientationRoute = OrientationRouteImport.update({
-  id: '/orientation',
-  path: '/orientation',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ParcoursRoute = ParcoursRouteImport.update({
-  id: '/parcours',
-  path: '/parcours',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ParcoursKineRoute = ParcoursKineRouteImport.update({
   id: '/parcours-kine',
   path: '/parcours-kine',
@@ -109,11 +96,6 @@ const ParcoursKineRoute = ParcoursKineRouteImport.update({
 const PatientRouteRoute = PatientRouteRouteImport.update({
   id: '/patient',
   path: '/patient',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SuiviRoute = SuiviRouteImport.update({
-  id: '/suivi',
-  path: '/suivi',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminMedecinsRoute = AdminMedecinsRouteImport.update({
@@ -274,10 +256,7 @@ export interface FileRoutesByFullPath {
   '/connexion-medecin': typeof ConnexionMedecinRoute
   '/conseils': typeof ConseilsRoute
   '/nouveau-mot-de-passe': typeof NouveauMotDePasseRoute
-  '/orientation': typeof OrientationRoute
-  '/parcours': typeof ParcoursRoute
   '/parcours-kine': typeof ParcoursKineRoute
-  '/suivi': typeof SuiviRoute
   '/admin/medecins': typeof AdminMedecinsRoute
   '/admin/stats': typeof AdminStatsRoute
   '/cabinet/accueil': typeof CabinetAccueilRoute
@@ -315,10 +294,7 @@ export interface FileRoutesByTo {
   '/connexion-medecin': typeof ConnexionMedecinRoute
   '/conseils': typeof ConseilsRoute
   '/nouveau-mot-de-passe': typeof NouveauMotDePasseRoute
-  '/orientation': typeof OrientationRoute
-  '/parcours': typeof ParcoursRoute
   '/parcours-kine': typeof ParcoursKineRoute
-  '/suivi': typeof SuiviRoute
   '/admin/medecins': typeof AdminMedecinsRoute
   '/admin/stats': typeof AdminStatsRoute
   '/cabinet/accueil': typeof CabinetAccueilRoute
@@ -359,10 +335,7 @@ export interface FileRoutesById {
   '/connexion-medecin': typeof ConnexionMedecinRoute
   '/conseils': typeof ConseilsRoute
   '/nouveau-mot-de-passe': typeof NouveauMotDePasseRoute
-  '/orientation': typeof OrientationRoute
-  '/parcours': typeof ParcoursRoute
   '/parcours-kine': typeof ParcoursKineRoute
-  '/suivi': typeof SuiviRoute
   '/admin/medecins': typeof AdminMedecinsRoute
   '/admin/stats': typeof AdminStatsRoute
   '/cabinet/accueil': typeof CabinetAccueilRoute
@@ -404,10 +377,7 @@ export interface FileRouteTypes {
     | '/connexion-medecin'
     | '/conseils'
     | '/nouveau-mot-de-passe'
-    | '/orientation'
-    | '/parcours'
     | '/parcours-kine'
-    | '/suivi'
     | '/admin/medecins'
     | '/admin/stats'
     | '/cabinet/accueil'
@@ -445,10 +415,7 @@ export interface FileRouteTypes {
     | '/connexion-medecin'
     | '/conseils'
     | '/nouveau-mot-de-passe'
-    | '/orientation'
-    | '/parcours'
     | '/parcours-kine'
-    | '/suivi'
     | '/admin/medecins'
     | '/admin/stats'
     | '/cabinet/accueil'
@@ -488,10 +455,7 @@ export interface FileRouteTypes {
     | '/connexion-medecin'
     | '/conseils'
     | '/nouveau-mot-de-passe'
-    | '/orientation'
-    | '/parcours'
     | '/parcours-kine'
-    | '/suivi'
     | '/admin/medecins'
     | '/admin/stats'
     | '/cabinet/accueil'
@@ -532,10 +496,7 @@ export interface RootRouteChildren {
   ConnexionMedecinRoute: typeof ConnexionMedecinRoute
   ConseilsRoute: typeof ConseilsRoute
   NouveauMotDePasseRoute: typeof NouveauMotDePasseRoute
-  OrientationRoute: typeof OrientationRoute
-  ParcoursRoute: typeof ParcoursRoute
   ParcoursKineRoute: typeof ParcoursKineRoute
-  SuiviRoute: typeof SuiviRoute
   AdminMedecinsRoute: typeof AdminMedecinsRoute
   AdminStatsRoute: typeof AdminStatsRoute
   PPathologieRoute: typeof PPathologieRoute
@@ -599,20 +560,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NouveauMotDePasseRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/orientation': {
-      id: '/orientation'
-      path: '/orientation'
-      fullPath: '/orientation'
-      preLoaderRoute: typeof OrientationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/parcours': {
-      id: '/parcours'
-      path: '/parcours'
-      fullPath: '/parcours'
-      preLoaderRoute: typeof ParcoursRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/parcours-kine': {
       id: '/parcours-kine'
       path: '/parcours-kine'
@@ -625,13 +572,6 @@ declare module '@tanstack/react-router' {
       path: '/patient'
       fullPath: '/patient'
       preLoaderRoute: typeof PatientRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/suivi': {
-      id: '/suivi'
-      path: '/suivi'
-      fullPath: '/suivi'
-      preLoaderRoute: typeof SuiviRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/medecins': {
@@ -923,10 +863,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConnexionMedecinRoute: ConnexionMedecinRoute,
   ConseilsRoute: ConseilsRoute,
   NouveauMotDePasseRoute: NouveauMotDePasseRoute,
-  OrientationRoute: OrientationRoute,
-  ParcoursRoute: ParcoursRoute,
   ParcoursKineRoute: ParcoursKineRoute,
-  SuiviRoute: SuiviRoute,
   AdminMedecinsRoute: AdminMedecinsRoute,
   AdminStatsRoute: AdminStatsRoute,
   PPathologieRoute: PPathologieRoute,

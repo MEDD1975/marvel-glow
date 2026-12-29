@@ -16,24 +16,23 @@ import { Header } from "@/components/Header";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <main className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <p className="text-7xl font-bold text-foreground">404</p>
+        <h1 className="mt-4 text-xl font-semibold text-foreground">Page introuvable</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          Cette adresse n’est plus disponible. Retrouvez les espaces professionnels de Kivoir.
         </p>
         <div className="mt-6">
           <Link
             to="/"
-            search={{ started: false }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            Retour aux espaces professionnels
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -81,10 +80,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "Kivoir" },
-      { name: "description", content: "Kivoir aide les patients à comprendre leur parcours de soin, préparer leurs échanges et retrouver la prochaine étape avec leur professionnel." },
+      { name: "description", content: "Espaces professionnels médecin et kiné de Kivoir pour gérer et transmettre des parcours et des ressources de santé." },
       { name: "author", content: "Kivoir" },
-      { property: "og:title", content: "Kivoir" },
-      { property: "og:description", content: "Kivoir aide les patients à comprendre leur parcours de soin, préparer leurs échanges et retrouver la prochaine étape avec leur professionnel." },
+      { property: "og:title", content: "Kivoir — Espaces professionnels" },
+      { property: "og:description", content: "Espaces professionnels médecin et kiné de Kivoir pour gérer et transmettre des parcours et des ressources de santé." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Kivoir" },
@@ -127,13 +126,10 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useLocation().pathname;
-  const isPatientSpace =
-    pathname === "/" ||
-    /^\/(patient|conseils|annuaire|parcours|parcours-kine)(\/|$)/.test(pathname) ||
-    (/^\/cabinet(\/|$)/.test(pathname) && !pathname.startsWith("/cabinet/accueil"));
+  const isAdminPage = pathname.startsWith("/admin");
   return (
     <QueryClientProvider client={queryClient}>
-      {isPatientSpace ? null : <Header />}
+      {isAdminPage ? <Header /> : null}
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>

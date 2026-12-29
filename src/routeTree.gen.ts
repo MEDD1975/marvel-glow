@@ -17,7 +17,6 @@ import { Route as ConnexionKineRouteImport } from './routes/connexion-kine'
 import { Route as ConnexionMedecinRouteImport } from './routes/connexion-medecin'
 import { Route as ConseilsRouteImport } from './routes/conseils'
 import { Route as NouveauMotDePasseRouteImport } from './routes/nouveau-mot-de-passe'
-import { Route as OrientationRouteImport } from './routes/orientation'
 import { Route as ParcoursRouteImport } from './routes/parcours'
 import { Route as ParcoursKineRouteImport } from './routes/parcours-kine'
 import { Route as PatientRouteRouteImport } from './routes/patient/route'
@@ -89,11 +88,6 @@ const ConseilsRoute = ConseilsRouteImport.update({
 const NouveauMotDePasseRoute = NouveauMotDePasseRouteImport.update({
   id: '/nouveau-mot-de-passe',
   path: '/nouveau-mot-de-passe',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OrientationRoute = OrientationRouteImport.update({
-  id: '/orientation',
-  path: '/orientation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ParcoursRoute = ParcoursRouteImport.update({
@@ -274,7 +268,6 @@ export interface FileRoutesByFullPath {
   '/connexion-medecin': typeof ConnexionMedecinRoute
   '/conseils': typeof ConseilsRoute
   '/nouveau-mot-de-passe': typeof NouveauMotDePasseRoute
-  '/orientation': typeof OrientationRoute
   '/parcours': typeof ParcoursRoute
   '/parcours-kine': typeof ParcoursKineRoute
   '/suivi': typeof SuiviRoute
@@ -315,7 +308,6 @@ export interface FileRoutesByTo {
   '/connexion-medecin': typeof ConnexionMedecinRoute
   '/conseils': typeof ConseilsRoute
   '/nouveau-mot-de-passe': typeof NouveauMotDePasseRoute
-  '/orientation': typeof OrientationRoute
   '/parcours': typeof ParcoursRoute
   '/parcours-kine': typeof ParcoursKineRoute
   '/suivi': typeof SuiviRoute
@@ -359,7 +351,6 @@ export interface FileRoutesById {
   '/connexion-medecin': typeof ConnexionMedecinRoute
   '/conseils': typeof ConseilsRoute
   '/nouveau-mot-de-passe': typeof NouveauMotDePasseRoute
-  '/orientation': typeof OrientationRoute
   '/parcours': typeof ParcoursRoute
   '/parcours-kine': typeof ParcoursKineRoute
   '/suivi': typeof SuiviRoute
@@ -404,7 +395,6 @@ export interface FileRouteTypes {
     | '/connexion-medecin'
     | '/conseils'
     | '/nouveau-mot-de-passe'
-    | '/orientation'
     | '/parcours'
     | '/parcours-kine'
     | '/suivi'
@@ -445,7 +435,6 @@ export interface FileRouteTypes {
     | '/connexion-medecin'
     | '/conseils'
     | '/nouveau-mot-de-passe'
-    | '/orientation'
     | '/parcours'
     | '/parcours-kine'
     | '/suivi'
@@ -488,7 +477,6 @@ export interface FileRouteTypes {
     | '/connexion-medecin'
     | '/conseils'
     | '/nouveau-mot-de-passe'
-    | '/orientation'
     | '/parcours'
     | '/parcours-kine'
     | '/suivi'
@@ -532,7 +520,6 @@ export interface RootRouteChildren {
   ConnexionMedecinRoute: typeof ConnexionMedecinRoute
   ConseilsRoute: typeof ConseilsRoute
   NouveauMotDePasseRoute: typeof NouveauMotDePasseRoute
-  OrientationRoute: typeof OrientationRoute
   ParcoursRoute: typeof ParcoursRoute
   ParcoursKineRoute: typeof ParcoursKineRoute
   SuiviRoute: typeof SuiviRoute
@@ -597,13 +584,6 @@ declare module '@tanstack/react-router' {
       path: '/nouveau-mot-de-passe'
       fullPath: '/nouveau-mot-de-passe'
       preLoaderRoute: typeof NouveauMotDePasseRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/orientation': {
-      id: '/orientation'
-      path: '/orientation'
-      fullPath: '/orientation'
-      preLoaderRoute: typeof OrientationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/parcours': {
@@ -923,7 +903,6 @@ const rootRouteChildren: RootRouteChildren = {
   ConnexionMedecinRoute: ConnexionMedecinRoute,
   ConseilsRoute: ConseilsRoute,
   NouveauMotDePasseRoute: NouveauMotDePasseRoute,
-  OrientationRoute: OrientationRoute,
   ParcoursRoute: ParcoursRoute,
   ParcoursKineRoute: ParcoursKineRoute,
   SuiviRoute: SuiviRoute,

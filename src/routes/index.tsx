@@ -4,10 +4,10 @@ import { PatientLanding } from "@/components/PatientLanding";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Kivoir — Qui voir, quand ? Orientation et parcours de soins" },
-      { name: "description", content: "Kivoir vous aide à vous orienter en cas de douleur de la jambe, de la cheville ou du pied, et à retrouver les conseils transmis par votre professionnel de santé." },
+      { title: "Kivoir — Qui voir, quand ? Conseils et parcours de soins" },
+      { name: "description", content: "Kivoir vous aide à retrouver les ressources et les conseils transmis par votre professionnel de santé." },
       { property: "og:title", content: "Kivoir — Qui voir, quand ?" },
-      { property: "og:description", content: "Orientation en cas de douleur et conseils transmis par votre professionnel de santé, entre deux rendez-vous." },
+      { property: "og:description", content: "Retrouvez les conseils et le parcours transmis par votre professionnel de santé." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
